@@ -1,14 +1,15 @@
-
 class Solution {
     public int strStr(String haystack, String needle) {
+        int n = haystack.length();
+        int m = needle.length();
 
-        for (int i = 0; i <= haystack.length() - needle.length(); i++) {
+        for(int i=0; i<=n-m; i++){
+            String str = haystack.substring(i,i+m);
 
-            if (haystack.substring(i, i + needle.length()).equals(needle)) {
+            if(str.equals(needle)){
                 return i;
             }
         }
-
         return -1;
     }
 }
