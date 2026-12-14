@@ -4,12 +4,12 @@ class Solution {
 
         int a = nums[0];
         int b = nums[nums.length -1];
-        
-        while(b != 0){
-            int temp = b;
-            b = a % b;
-            a = temp;
+        int gcd = 1;
+        for(int i=1; i<=a; i++){
+            if(a % i == 0 && b % i == 0){
+                gcd = i;
+            }
         }
-        return a;
+        return gcd;
     }
 }
